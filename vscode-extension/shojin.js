@@ -130,7 +130,7 @@ function post_state() {
     current: cur,
     pending: read_pending(root),
     timer: timer.snapshot(),
-    remaining: root ? picker.candidates(root).length : null,
+    remaining: root ? picker.remaining_by_level(root) : null,
     note_exists: !!(root && cur && fs.existsSync(picker.note_path(root, cur.problem))),
     fetching,
     rating: rating.snapshot(),
@@ -174,15 +174,17 @@ async function begin(problem) {
   await record_code("start", editor_main_text(root));
 }
 
-async function begin_random() {
+/** level を渡すとそのレベルだけから選ぶ（省略時は設定の全レベル）。 */
+async function begin_random(level) {
   const root = picker.find_root();
   if (!root) {
     vscode.window.showErrorMessage("精進パネル: problems/ を含むワークスペースが開かれていません。");
     return;
   }
-  const p = picker.pick_random(root);
+  const p = picker.pick_random(root, level);
   if (!p) {
-    vscode.window.showInformationMessage("精進パネル: 未挑戦の問題はありません。");
+    const which = level ? `${level.toUpperCase()}問題に` : "";
+    vscode.window.showInformationMessage(`精進パネル: ${which}未挑戦の問題はありません。`);
     return;
   }
   await begin(p);
@@ -296,7 +298,7 @@ async function on_message(msg) {
       post_state();
       break;
     case "random":
-      await begin_random();
+      await begin_random(msg.level);
       break;
     case "start_url":
       await begin_from_text(msg.text);
@@ -399,6 +401,8 @@ function render_html(webview) {
   textarea { min-height: 160px; resize: vertical; font-family: var(--vscode-editor-font-family); }
   .row { display: flex; gap: 6px; align-items: center; }
   .row > input { flex: 1; }
+  .row > button.wide { flex: 1; width: auto; }
+  .level-count { white-space: nowrap; min-width: 6.5em; text-align: right; }
   .stack > * + * { margin-top: 8px; }
   .problem { font-size: 1.35em; font-weight: 600; }
   .clock { font-size: 2.6em; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; margin: 6px 0 2px; }
@@ -461,8 +465,8 @@ function render_html(webview) {
   <div class="muted">各問題の最新回の solved（自力AC か）と所要時間を、AtCoder Problems の difficulty モデルに当てはめた推定（2026-11-01 以降で、所要時間の記録がある回だけを使う）。グラフの点は挑戦ごと（その時点までの記録での推定）。括弧は 80% 区間。</div>
   <h2>問題を選ぶ</h2>
   <div class="stack">
-    <button class="wide" id="btn-random">ランダムに選んで開始</button>
-    <div class="muted" id="remaining"></div>
+    <div class="stack" id="random-levels"></div>
+    <div class="muted">範囲は設定（atcoderPicker.from / to / levels）。problems/ にノートが無い問題を未挑戦とみなす。</div>
   </div>
   <h2>URL・問題 ID で開始</h2>
   <div class="row">
@@ -548,6 +552,30 @@ function render_html(webview) {
   }
   function show(id) {
     for (const s of ["idle", "solving", "finishing"]) $(s).classList.toggle("hidden", s !== id);
+  }
+
+  // レベルごとの「X問題からランダムに選んで開始」。状態が変わったときだけ作り直す
+  let shown_levels = null;
+  function render_random_levels(list) {
+    const key = JSON.stringify(list);
+    if (key === shown_levels) return;
+    shown_levels = key;
+    const box = $("random-levels");
+    box.textContent = "";
+    for (const { level, count } of list) {
+      const row = document.createElement("div");
+      row.className = "row";
+      const b = document.createElement("button");
+      b.className = "wide";
+      b.dataset.level = level;
+      b.textContent = level.toUpperCase() + "問題からランダムに選んで開始";
+      b.disabled = count === 0;
+      const n = document.createElement("span");
+      n.className = "muted level-count";
+      n.textContent = "未挑戦 " + count + " 問";
+      row.append(b, n);
+      box.append(row);
+    }
   }
 
   function render_log(id, log) {
@@ -749,7 +777,7 @@ function render_html(webview) {
     if (!cur) {
       show("idle");
       shown_task = null; shown_phase = null;
-      $("remaining").textContent = state.remaining === null ? "" : "未挑戦の候補 " + state.remaining + " 問（設定の範囲）";
+      render_random_levels(state.remaining || []);
       return;
     }
     const first = shown_task !== cur.problem.task_id || shown_phase !== cur.phase;
@@ -817,7 +845,10 @@ function render_html(webview) {
 
   $("btn-review").onclick = () => vscode.postMessage({ type: "review" });
   $("btn-rating").onclick = () => vscode.postMessage({ type: "rating_refresh" });
-  $("btn-random").onclick = () => vscode.postMessage({ type: "random" });
+  $("random-levels").onclick = (e) => {
+    const b = e.target.closest("button[data-level]");
+    if (b && !b.disabled) vscode.postMessage({ type: "random", level: b.dataset.level });
+  };
   $("btn-url").onclick = () => vscode.postMessage({ type: "start_url", text: $("url").value });
   $("url").onkeydown = (e) => { if (e.key === "Enter") $("btn-url").click(); };
   $("s-open").onclick = () => vscode.postMessage({ type: "open_problem" });

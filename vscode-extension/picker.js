@@ -43,12 +43,16 @@ function note_path(root, problem) {
   return path.join(root, "problems", problem.contest_id, `${problem.task_id}.md`);
 }
 
-/** 未記録の問題を列挙する。 */
-function candidates(root) {
+/**
+ * @brief 未記録の問題を列挙する
+ * @param level 問題のレベル（例 "c"）。省略時は設定の全レベル
+ */
+function candidates(root, level) {
   const { from, to, levels } = get_config();
+  const targets = level ? [level] : [...levels];
   const result = [];
   for (let c = from; c <= to; c++) {
-    for (const level of levels) {
+    for (const level of targets) {
       const p = make_problem(`abc${c}`, `abc${c}_${level}`);
       if (!fs.existsSync(note_path(root, p))) result.push(p);
     }
@@ -56,9 +60,14 @@ function candidates(root) {
   return result;
 }
 
-/** 未記録の問題からランダムに1問（無ければ null）。 */
-function pick_random(root) {
-  const list = candidates(root);
+/** レベルごとの未記録の問題数（設定の levels の順）。例 [{ level: "c", count: 12 }, ...] */
+function remaining_by_level(root) {
+  return [...get_config().levels].map((level) => ({ level, count: candidates(root, level).length }));
+}
+
+/** 未記録の問題からランダムに1問（無ければ null）。level を渡すとそのレベルだけから選ぶ。 */
+function pick_random(root, level) {
+  const list = candidates(root, level);
   if (list.length === 0) return null;
   return list[Math.floor(Math.random() * list.length)];
 }
@@ -80,4 +89,4 @@ function parse_problem(text) {
   return null;
 }
 
-module.exports = { find_root, candidates, pick_random, parse_problem, note_path };
+module.exports = { find_root, candidates, remaining_by_level, pick_random, parse_problem, note_path };
