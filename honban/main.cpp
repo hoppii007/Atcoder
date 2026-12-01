@@ -1,33 +1,39 @@
 #include "template.hpp"  // 先頭に置くこと（プリコンパイル済みヘッダが効く条件）
+#include "library/Graph/dijkstra.cpp"
+
+struct Edge{
+    ll u, v, c;
+};
+//trueだったら第1引数が手前に来る
+//p1 < p2として作ると昇順になる
+//p2 < p1として作ると降順になる
+
+//sort(all(v), compf);みたいに使ってね
+bool compf(const Edge &p1,const Edge &p2) {
+    return p1.c < p2.c;
+}
+
 
 int main(){
-    cinll(n,m);
-    cinvvll(a, n, m);
-    vll mo(m);
-    rep(j, m) {
-        mo[j] = a[0][j]%7;
-        rep(i, n){
-            if(a[i][j]%7 != mo[j]) {
-                cout << "No" << endl;
-                return 0;
-            }
-            if(i > 0 && a[i][j] != a[i-1][j]+7){
-                cout << "No" << endl;
-                return 0;
-            }
-        }
-        if(mo[j] == 0) mo[j] = 7;
+    cinll(n, m);
+    vvpll nexts(n);
+    vector<Edge> edges;
+    rep(i, m){
+        cinll(u, v, c);
+        u--; v--;
+        edges.pb(Edge(u,v,c));
     }
-    rep(i, n){
-        rep(j, m-1) if(a[i][j] != a[i][j+1]-1){
-            cout << "No" << endl;
-            return 0;
+    sort(all(edges), compf);
+    ll cnt = 0;
+    rep(i, edges.size()){
+        auto [u,v,c] = edges[i];
+        vll d = dijkstra(nexts, {u});
+        if(d[v] > c) {
+            nexts[u].pb({c, v});
+            nexts[v].pb({c, u});
+            cnt++;
         }
     }
-    rep(i, m-1) if(mo[i]+1 != mo[i+1]) {
-        cout << "No" << endl;
-        return 0;
-    }
-    cout << "Yes" << endl;
+    cout << m - cnt << endl;
     return 0;
 }
