@@ -1,20 +1,28 @@
 #include "template.hpp"  // 先頭に置くこと（プリコンパイル済みヘッダが効く条件）
-#include "library/graph/scc.cpp"
-#include "library/graph/bfs01.cpp"
+
+#include "library/interval_set.cpp"
 
 int main(){
-	cinll(n, m);
-	cing_d_uw(nexts, edges, eidx, n, m);
-	vll sc = scc(nexts);
-	vll cnt(n);
-	rep(i, n) cnt[sc[i]]++;
-	vvpll inexts(n);
-	rep(i, n) for(ll nxt: nexts[i]) inexts[nxt].pb({1,i});
-	vll starts;
-	rep(i, n) if(cnt[sc[i]] > 1) starts.pb(i);
-	vll bfs = bfs01(inexts, starts);
-	ll ans = 0;
-	rep(i, n) if(bfs[i] != inf) ans++;
-	cout << ans << endl;
+	cinll(n,q);
+	cinvll(a, n);
+	interval_set is;
+	map<ll,ll> cnt;
+	rep(i, n) {
+		is.insert(a[i], a[i]+1);
+		cnt[a[i]]++;
+	}
+	while(q--){
+		cinll(i,x);
+		i--;
+		cnt[a[i]]--;
+		if(cnt[a[i]] == 0) is.erase(a[i], a[i]+1);
+		cnt[x]++;	
+		is.insert(x, x+1);
+		a[i] = x;
+		auto it = is.find(0);
+		if(it == is.sets.end()) cout << 0 << endl;
+		else cout << (*it).snd << endl;
+		//for(auto [t,tt]: cnt) cout << t << " " << tt << endl;
+	}
 	return 0;
 }
