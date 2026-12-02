@@ -1,39 +1,42 @@
 #include "template.hpp"  // 先頭に置くこと（プリコンパイル済みヘッダが効く条件）
-#include "library/Graph/dijkstra.cpp"
+#include "library/tree/rerooting_tree_dp.cpp"
+#include "library/tree/tree_depth.cpp"
+#include "library/tree/subtree_size.cpp"
 
-struct Edge{
-    ll u, v, c;
-};
-//trueだったら第1引数が手前に来る
-//p1 < p2として作ると昇順になる
-//p2 < p1として作ると降順になる
+ll op_sum(ll a, ll b){ return a + b; }
+ll e_sum(){ return 0; }
+using sum_monoid = monoid<ll, op_sum, e_sum>;
 
-//sort(all(v), compf);みたいに使ってね
-bool compf(const Edge &p1,const Edge &p2) {
-    return p1.c < p2.c;
+
+ll agg(ll v, ll acc){
+	return v+acc;
+}
+ll apply_edge(ll e, ll acc){
+	return acc+e;
 }
 
-
 int main(){
-    cinll(n, m);
-    vvpll nexts(n);
-    vector<Edge> edges;
-    rep(i, m){
-        cinll(u, v, c);
-        u--; v--;
-        edges.pb(Edge(u,v,c));
-    }
-    sort(all(edges), compf);
-    ll cnt = 0;
-    rep(i, edges.size()){
-        auto [u,v,c] = edges[i];
-        vll d = dijkstra(nexts, {u});
-        if(d[v] > c) {
-            nexts[u].pb({c, v});
-            nexts[v].pb({c, u});
-            cnt++;
-        }
-    }
-    cout << m - cnt << endl;
-    return 0;
+	cinll(n);
+	cing_ud_uw(nexts, edges, eidx, n, n-1);
+	vll subtree = subtree_size(nexts, 0);
+	vll depth = tree_depth(nexts, 0);
+	map<pll,ll> flow;
+	rep(i, n){
+		for(ll nxt: nexts[i]){
+			if(depth[i] > depth[nxt]) continue;
+			if(subtree[nxt] > (n-subtree[nxt])) {
+				flow[{nxt,i}] = eidx[{nxt,i}]+1;
+				flow[{i,nxt}] = 0;
+			}
+			else {
+				flow[{i,nxt}] = eidx[{i,nxt}]+1;
+				flow[{nxt,i}] = 0;
+			}
+		}
+	}
+	
+	rerooting_tree_dp<sum_monoid> rd(nexts, vll(n,0), flow, agg, apply_edge);
+	rep(i, n) cout << rd.root_dp[i] << endl;
+	
+	return 0;
 }
