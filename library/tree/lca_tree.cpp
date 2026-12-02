@@ -6,7 +6,7 @@
 /**
  * @brief LCA（最近共通祖先）
  *
- *   lca_tree lt(root, nexts) … 構築  O(N log N)
+ *   lca_tree lt(nexts, root) … 構築  O(N log N)
  *   lt.lca(u, v)            … u と v の LCA  O(log N)
  *   lt.dist(u, v)           … u-v 間の辺数  O(log N)
  *   lt.back(u, k)           … u から k 回親に遡った頂点（根を越えたら root）  O(log N)
@@ -16,7 +16,7 @@
  * @note 頂点は 0-indexed。nexts は無向木の隣接リスト（両方向に辺を張る）
  *
  * @code
- * lca_tree lt(0, nexts);
+ * lca_tree lt(nexts, 0);
  * ll w = lt.lca(u, v);
  * ll d = lt.dist(u, v);
  * @endcode
@@ -31,13 +31,13 @@ public:
 
     vvll back_dub;
 
-    lca_tree(ll r, vvll &nexts){
+    lca_tree(vvll &nexts, ll r){
         //parentsとrootをセット
         root = r;
-        parents = tree_parents(root, nexts);
+        parents = tree_parents(nexts, root);
 
         //rootからの距離をセット
-        dist_to_root = tree_depth(root, nexts);
+        dist_to_root = tree_depth(nexts, root);
 
         //遡る用のdubling配列を用意
         back_dub = doubling(parents).dub;

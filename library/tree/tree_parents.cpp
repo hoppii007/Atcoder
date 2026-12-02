@@ -2,13 +2,13 @@
 /**
  * @brief 根付き木の親
  *
- *   tree_parents(root, nexts) … p[v] := v の親（root は -1、到達不能は inf）  O(N)
+ *   tree_parents(nexts, root) … p[v] := v の親（root は -1、到達不能は inf）  O(N)
  *
  * @code
- * vll p = tree_parents(0, nexts);
+ * vll p = tree_parents(nexts, 0);
  * @endcode
  */
-vll tree_parents(ll root, vvll &nexts){
+vll tree_parents(vvll &nexts, ll root){
     vll ret(nexts.size(), inf);
     std::function<void(ll,ll)> sub_dfs = [&](ll now, ll parent){
         ret[now] = parent;

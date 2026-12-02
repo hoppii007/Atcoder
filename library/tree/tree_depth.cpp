@@ -2,13 +2,13 @@
 /**
  * @brief 根からの深さ
  *
- *   tree_depth(root, nexts) … d[v] := root から v までの辺数（到達不能は inf）  O(N)
+ *   tree_depth(nexts, root) … d[v] := root から v までの辺数（到達不能は inf）  O(N)
  *
  * @code
- * vll d = tree_depth(0, nexts);
+ * vll d = tree_depth(nexts, 0);
  * @endcode
  */
-vll tree_depth(ll root, vvll &nexts){
+vll tree_depth(vvll &nexts, ll root){
     vll ret(nexts.size(), inf);
     std::function<void(ll,ll)> sub_dfs = [&](ll now, ll d){
         ret[now] = d;
