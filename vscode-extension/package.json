@@ -66,8 +66,8 @@
         },
         "atcoderPicker.levels": {
           "type": "string",
-          "default": "cde",
-          "description": "ランダムピックの対象レベル（例: cde）。problems/ に md が無いものを未挑戦とみなす"
+          "default": "cdef",
+          "description": "ランダムピックの対象レベル（例: cdef）。problems/ に md が無いものを未挑戦とみなす"
         }
       }
     }

@@ -81,7 +81,7 @@ C++ ファイルで `#include "` と打つと `library/` が、`#include "librar
 |------|------|------|
 | `atcoderPicker.from` | 212 | ランダムピックの対象開始コンテスト番号 |
 | `atcoderPicker.to` | 318 | ランダムピックの対象終了コンテスト番号 |
-| `atcoderPicker.levels` | `cde` | ランダムピックの対象レベル（1文字ごとにボタンができる） |
+| `atcoderPicker.levels` | `cdef` | ランダムピックの対象レベル（1文字ごとにボタンができる） |
 
 ## インストール
 

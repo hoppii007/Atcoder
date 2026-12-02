@@ -18,7 +18,7 @@ function get_config() {
   return {
     from: cfg.get("from", 212),
     to: cfg.get("to", 318),
-    levels: String(cfg.get("levels", "cde")).toLowerCase(),
+    levels: String(cfg.get("levels", "cdef")).toLowerCase(),
   };
 }
 
