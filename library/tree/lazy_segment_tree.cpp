@@ -1,5 +1,5 @@
 #pragma once
-#include "library/Math/monoid.cpp"
+#include "library/math/monoid.cpp"
 /**
  * @brief 遅延セグメント木（区間作用・区間取得）
  *

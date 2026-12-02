@@ -1,5 +1,5 @@
 #pragma once
-#include "library/Math/fraction.cpp"
+#include "library/math/fraction.cpp"
 
 /**
  * @brief Stern-Brocot 木で d を挟む最良近似分数

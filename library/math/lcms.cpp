@@ -1,5 +1,5 @@
 #pragma once
-#include "library/Math/lcm.cpp"
+#include "library/math/lcm.cpp"
 /**
  * @brief 配列全体の最小公倍数
  *

@@ -1,5 +1,5 @@
 #include "template.hpp"  // 先頭に置くこと（プリコンパイル済みヘッダが効く条件）
-#include "library/Graph/bfs01.cpp"
+#include "library/graph/bfs01.cpp"
 
 ll to_idx(ll n, ll i, ll j){
 	return i*n+j;

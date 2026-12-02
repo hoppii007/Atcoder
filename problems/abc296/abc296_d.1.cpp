@@ -1,5 +1,5 @@
 #include "template.hpp"  // 先頭に置くこと（プリコンパイル済みヘッダが効く条件）
-#include "library/Math/ceil.cpp"
+#include "library/math/ceil.cpp"
 
 int main(){
     cinll(n, m);

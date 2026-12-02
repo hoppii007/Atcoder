@@ -70,7 +70,7 @@ K_i 回の操作後に黒板の数が i なら高橋君の勝ち、そうでな�
 - 実測の時間配分: 書き始め 12:48 頃（最初の save。ログの「実装します」10:38 から約 2 分）、初ビルド成功 12:50、初 input 12:51（exit 0）。DFS 版の最初の save 23:20、最後の実質的な変更 26:30（dp.resize 追加）、デバッグ出力の除去 26:43〜26:47。
 - 方針転換: 002（12:48）は元の A に対して `doubling` を作り `dub[i][60] != -1` を数える版。元のグラフは出次数 1 なので -1 にならず全頂点を数える（サンプル 1 で 3 になる）。003（14:05）で逆辺を `vll nexts; nexts[a] = i;` と書きかけ、004（23:20）で `vvll` の逆グラフ＋メモ化 DFS（vis / d（帰りがけ済み）/ dp）に書き直した。14:05〜23:20 の約 9 分はスナップショットもログも無く、DFS を書いていた時間。
 - 実行時エラー: input の exit≠0 が 23:28〜26:23 に 9 回連続。原因はグローバルの `vb dp` を `resize` しておらず、`dp[now]` が範囲外アクセスになっていたこと（014 で `dp.resize(n, false)` を追加して解消）。その間の変更は、23:38 に未使用の include（doubling / have_cycle）を外す → 24:34〜26:23 に `cout` のデバッグ出力を 8 回差し込み、どこで落ちるかを絞り込む、という手順。原因特定までの約 3 分は、どの行で落ちるかを print で順に追った時間。
-- ライブラリ: 004 で `library/Graph/have_cycle.cpp` を include したが使っておらず（グラフ全体に閉路があるかの bool しか返さないため頂点ごとの判定に使えない）、同じ visit / finished の構造を手書きしている。library の変更は無し。
+- ライブラリ: 004 で `library/graph/have_cycle.cpp` を include したが使っておらず（グラフ全体に閉路があるかの bool しか返さないため頂点ごとの判定に使えない）、同じ visit / finished の構造を手書きしている。library の変更は無し。
 
 **問題の核**
 
@@ -84,7 +84,7 @@ K_i 回の操作後に黒板の数が i なら高橋君の勝ち、そうでな�
 - **functional graph なら、Kahn 法で残った頂点＝閉路上の頂点**: 閉路上の頂点の出辺は閉路内の次の頂点だけなので、閉路の下流が存在しない。本問は `nexts[i] = {A_i}`（元の向き）で `n - topological_sort(nexts).size()`。逆グラフにすると木が閉路の下流になって残るので不可。
 - **Kahn 法で剥がれる ⇔ そこで終わる道の長さに上限がある**: 本問では「剥がれる＝青木君が勝つ」「残る＝任意の K で到達できる＝高橋君が勝つ」と対応し、言い換えがそのまま解法になる。
 - **一般の有向グラフで閉路上の頂点を正確に取るなら SCC**: v が閉路上 ⇔ v の SCC の大きさが 2 以上、または v に自己ループがある。Kahn 法の残りは下流が混ざる。元のグラフと逆グラフの両方で残る頂点を取っても、`[a⇄b] → c → [d⇄e]` の c のように 2 つの閉路に挟まれた頂点が混ざるので不正確。本問も SCC で解ける（自己ループ A_i = i は大きさ 1 の SCC になるので別に拾う）。
-- **閉路まわりの手段の使い分け**: functional graph の閉路上の頂点 → `topological_sort` の残り。一般の有向グラフの閉路上の頂点 → [scc.cpp](../../library/tree/scc.cpp)（`library/Graph/` ではなく `library/tree/` にある）。閉路を 1 つ頂点列で → [find_cycle.cpp](../../library/Graph/find_cycle.cpp)（root から到達できるもののみ）。閉路の有無だけ → `topological_sort(...).size() < n` か `have_cycle`。
+- **閉路まわりの手段の使い分け**: functional graph の閉路上の頂点 → `topological_sort` の残り。一般の有向グラフの閉路上の頂点 → [scc.cpp](../../library/graph/scc.cpp)。閉路を 1 つ頂点列で → [find_cycle.cpp](../../library/graph/find_cycle.cpp)（root から到達できるもののみ）。閉路の有無だけ → `topological_sort(...).size() < n` か `have_cycle`。
 
 **難所**
 
@@ -109,4 +109,4 @@ K_i 回の操作後に黒板の数が i なら高橋君の勝ち、そうでな�
 
 ## 問題全体のメモ
 
-- 関連ライブラリ: [topological_sort.cpp](../../library/Graph/topological_sort.cpp)（functional graph に適用すると、残った頂点＝閉路上）、[doubling.cpp](../../library/doubling.cpp)（元のグラフでのみ有効）、[have_cycle.cpp](../../library/Graph/have_cycle.cpp)（グラフ全体の閉路有無だけで、頂点ごとの判定には使えない）。
+- 関連ライブラリ: [topological_sort.cpp](../../library/graph/topological_sort.cpp)（functional graph に適用すると、残った頂点＝閉路上）、[doubling.cpp](../../library/doubling.cpp)（元のグラフでのみ有効）、[have_cycle.cpp](../../library/graph/have_cycle.cpp)（グラフ全体の閉路有無だけで、頂点ごとの判定には使えない）。

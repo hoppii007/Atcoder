@@ -64,7 +64,7 @@ confidence: 確定 # 確定 / 候補 / 未分類（tags の確信度。問題レ
 - 15:05 終わりました。サンプルチェックします
 
   #include "template.hpp"  // 先頭に置くこと（プリコンパイル済みヘッダが効く条件）
-  #include "library/Math/mod_ll.cpp"
+  #include "library/math/mod_ll.cpp"
 
   int main(){
   	cinll(n, m, k);

@@ -1,5 +1,5 @@
 #pragma once
-#include "library/Math/monoid.cpp"
+#include "library/math/monoid.cpp"
 #include "library/tree/segment_tree.cpp"
 /**
  * @brief 転倒数系（各 i について左右にある a[i] 未満の要素を数える・探す）

@@ -1,5 +1,5 @@
 #pragma once
-#include "library/Math/monoid.cpp"
+#include "library/math/monoid.cpp"
 /**
  * @brief 全方位木DP（全頂点を根としたときの木DP）。辺の値つきにもできる
  *
@@ -17,7 +17,7 @@
  *              = apply_edge(evalues[{u, v}], sub(v))     … 辺の値あり
  *   root_dp[v] = aggrigate(nvalues[v], M::merge( 全隣接 c について dp[v][c] ))
  *
- * @tparam M           隣接側の値を集約するモノイド（library/Math/monoid.cpp）。結合則が必要（可換でなくてよい）
+ * @tparam M           隣接側の値を集約するモノイド（library/math/monoid.cpp）。結合則が必要（可換でなくてよい）
  * @param  nvalues     頂点の値
  * @param  evalues     辺の値（向き付き）。辺 u->v を使うとき evalues[{u, v}] を見る。
  *                     木の全辺について両方向 {u, v}・{v, u} を入れること（無ければ assert）

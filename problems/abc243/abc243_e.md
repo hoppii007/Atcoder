@@ -110,7 +110,7 @@ A_M B_M C_M
 - 34:50 の input 実行の 9 秒後、34:59 に `vvpll nexts;` → `vvpll nexts(n);` を修正（003.cpp）。サイズ 0 の隣接リストで
   dijkstra が範囲外アクセスする誤り。exit は 0 だったので出力の異常から気づいたと見られるが、思考ログには書かれていない（無言の修正）。
 - 35:03 の再実行の後、35:46 に finish。コンパイルエラー 0 回、実行時エラー（exit≠0）0 回。
-- ライブラリ: library/Graph/dijkstra.cpp を include。Edge 構造体と比較関数 compf は手書き（コメントの形からスニペット由来）。
+- ライブラリ: library/graph/dijkstra.cpp を include。Edge 構造体と比較関数 compf は手書き（コメントの形からスニペット由来）。
   library/ の変更はなし。
 
 **問題の核**
@@ -156,4 +156,4 @@ A_M B_M C_M
 
 - 想定解: Warshall–Floyd で全点対距離 → 各辺に経由点 k（≠ 両端）で c 以下の迂回路があるかを判定。O(N^3)。
 - 第1回の昇順＋Dijkstra は正しいが最悪 O(M^2 log N) で、最悪ケースは TLE する（テストには無かった）。
-- 使ったライブラリ: library/Graph/dijkstra.cpp
+- 使ったライブラリ: library/graph/dijkstra.cpp

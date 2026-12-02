@@ -64,7 +64,7 @@ A_M B_M C_M
 
 - **ランク付けとフィルタ（確定済みの頂点を飛ばす）を同じループに混ぜない。** ソート済み配列全体にランクを振ってから
   フィルタする。この分離のために `coordinate_compression` に比較関数を渡せるよう一般化した
-  （[coordinate_compression.cpp](../../library/Math/coordinate_compression.cpp)、返り値は `map<T,ll,Comp>`。
+  （[coordinate_compression.cpp](../../library/math/coordinate_compression.cpp)、返り値は `map<T,ll,Comp>`。
   comp で同値な別の要素で引いても同じ番号が返る）。
 - 「(前のランク, 次の文字) の組でランクを振り直す」は、接尾辞配列のダブリング（[[abc213_f]]）と同じ原理。
   違いは伸び方だけ（ダブリングは長さ k→2k、今回は層ごとに k→k+1）。
@@ -112,4 +112,4 @@ A_M B_M C_M
 ## 問題全体のメモ
 
 - 関連: [[abc213_f]]（接尾辞配列。同じ「ランクの組で比べる」原理）
-- 使ったライブラリ: [coordinate_compression.cpp](../../library/Math/coordinate_compression.cpp)（比較関数つきに一般化）
+- 使ったライブラリ: [coordinate_compression.cpp](../../library/math/coordinate_compression.cpp)（比較関数つきに一般化）

@@ -1,6 +1,6 @@
 // 復元: git ea57d10 時点の honban/main.cpp（ノート記録時の版。最終提出と同一かは未確認）
 #include "template.hpp"  // 先頭に置くこと（プリコンパイル済みヘッダが効く条件）
-#include "library/Math/random.cpp"
+#include "library/math/random.cpp"
 
 ll greedy(ll n, ll m, vll& a){
 	//bit全探索

@@ -1,5 +1,5 @@
 #pragma once
-#include "library/Math/monoid.cpp"
+#include "library/math/monoid.cpp"
 /**
  * @brief セグメント木（点更新・区間取得）
  *

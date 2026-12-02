@@ -6,7 +6,7 @@
  *   d.kth_next(n, k)                   … {累積値, n から k 回遷移した先}  O(log k)
  *   d.kth_next_all(k)                  … 全状態について {累積値, 到達状態} の配列  O(N log k)
  *
- * @tparam M モノイド（library/Math/monoid.cpp の monoid）
+ * @tparam M モノイド（library/math/monoid.cpp の monoid）
  * @param nexts 各状態の1回の遷移先（無ければ -1）
  * @param vals  vals[i] = 状態 i 発の辺の値（M::value_type）
  * @note 途中で遷移先が無くなると到達状態は -1、累積値はそこまでの分。k = 0 なら {M::e(), n}

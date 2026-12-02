@@ -1,5 +1,5 @@
 #include "template.hpp"  // 先頭に置くこと（プリコンパイル済みヘッダが効く条件）
-#include "library/Graph/split_connected_graph.cpp"
+#include "library/graph/split_connected_graph.cpp"
 
 
 // color[now]に色を塗り伝播させていく。ダメならfalseを返す

@@ -48,7 +48,7 @@ N 個のおかずがあり、i 個目のおかずはおいしさ A_i、体積 B_
 - 実測の時間配分: 書き始め〜初ビルド成功 3:41、初の input 3:46（exit=0）、最後の変更 3:38、finish 4:12。
 - ビルド・実行の失敗: なし。
 - 保留: 4:06 に suspend / resume が同時刻で記録されている（コードの変化なし）。
-- ライブラリ: bit 全探索のスニペット（library/Math/bin/bit_bruteforce.cpp、`// @no-include`）があるが、ループは手書き。
+- ライブラリ: bit 全探索のスニペット（library/math/bin/bit_bruteforce.cpp、`// @no-include`）があるが、ループは手書き。
 
 **問題の核**
 

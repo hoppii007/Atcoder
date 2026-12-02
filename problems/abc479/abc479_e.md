@@ -84,7 +84,7 @@ i = 1, 2, …, N−1 の順に次の操作を行う。
 - 004（35:49）: flow の設定に `cerr` のデバッグ出力を追加し、36:58 に flow の向きを確認（ログ「flowができていることをチェックしました」）。
 - 005〜006（36:58〜50:27）: 未完成の `dfs` スタブを消し、`rerooting_tree_dp<sum_monoid> rd(nexts, vll(n,0), , aggrigate, apply_edge)` という未完成の呼び出しを書いた。
   第 3 引数（辺の値）を渡す口が、それまでのライブラリ（`rerooting_tree_dp<T>(nexts, values, aggrigate, marge_child, e)`）には無かった。
-- ライブラリの変更（作業ツリーの `git diff` から）: library/tree/rerooting_tree_dp.cpp を、モノイド（library/Math/monoid.cpp）をテンプレート引数に取り、
+- ライブラリの変更（作業ツリーの `git diff` から）: library/tree/rerooting_tree_dp.cpp を、モノイド（library/math/monoid.cpp）をテンプレート引数に取り、
   辺の値（向き付き `map<pll,T>`）と `apply_edge` を受け取れる形に書き換えた（Claude が実施。ログ 59:40）。同時に、
   ①`dpmap` のキーが逆（`dpmap[{now,next}]` に「next から見た now 側」の値を入れていた）を `{next,now}` に修正、
   ②右側累積の merge 順を `merge(dp[now][i+1], marge_r[i+1])` に修正（非可換モノイドで順序が逆になっていた）。

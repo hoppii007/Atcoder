@@ -134,6 +134,6 @@ x_N y_N
 
 ## 問題全体のメモ
 
-- 偏角を区間にして区間スケジューリング。使用ライブラリ: [arg_comp](../../library/Math/arg_comp.cpp),
-  [coordinate_compression](../../library/Math/coordinate_compression.cpp), [interval_scheduling](../../library/interval_scheduling.cpp)。
+- 偏角を区間にして区間スケジューリング。使用ライブラリ: [arg_comp](../../library/math/arg_comp.cpp),
+  [coordinate_compression](../../library/math/coordinate_compression.cpp), [interval_scheduling](../../library/interval_scheduling.cpp)。
 - 関連: [abc481_f](../abc481/abc481_f.md)（同値ランク付けのバグが同型）、[abc214_e](../abc214/abc214_e.md)（区間の貪欲）。

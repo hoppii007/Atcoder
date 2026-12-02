@@ -1,5 +1,5 @@
 #include "template.hpp"  // 先頭に置くこと（プリコンパイル済みヘッダが効く条件）
-#include "library/Graph/topological_sort.cpp"
+#include "library/graph/topological_sort.cpp"
 
 int main(){
 	cinll(n);

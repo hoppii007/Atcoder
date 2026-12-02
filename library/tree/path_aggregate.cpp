@@ -1,5 +1,5 @@
 #pragma once
-#include "library/Math/monoid.cpp"
+#include "library/math/monoid.cpp"
 /**
  * @brief 木のパス上の辺の値の集約（LCA つき）
  *
@@ -10,7 +10,7 @@
  *   pa.back(u, k)                    … u から k 回親に遡った頂点（根を越えたら -1）  O(log N)
  *   pa.climb_val(u, k)               … u から k 回遡る間の辺の値の集約  O(log N)
  *
- * @tparam M     モノイド（library/Math/monoid.cpp）
+ * @tparam M     モノイド（library/math/monoid.cpp）
  * @param  nexts nexts[u] = {{辺の値, 隣接頂点}, ...}（無向木として両方向に登録）
  * @note path_val は可換モノイド前提（パスの向きの順序を保たない）
  *

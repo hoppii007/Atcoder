@@ -1,5 +1,5 @@
 #pragma once
-#include "library/Math/gcds.cpp"
+#include "library/math/gcds.cpp"
 /**
  * @brief 整数係数の直線 ax + by + c = 0（正規化済みで set / map のキーにできる）
  *

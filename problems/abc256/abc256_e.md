@@ -66,7 +66,7 @@ C_1 C_2 … C_N
 - 方針転換: 002（8:40、split_connected_graph ＋ 成分ごとの topological_sort、未完）→ 003（12:02）で成分分割とトポロジカルソートのループを丸ごと消し、`scc` ＋ ID ごとの頂点数 `cnt` ＋ ID ごとの C の最小値 `ans` に書き直し。転換は 09:13 のログに書かれている。
 - 003 → 004: 出力を `cout << ans`（配列）から `inf` でない要素の合計に修正。
 - 最終コードに `topological_sort.cpp` と `split_connected_graph.cpp` の include が残っている（未使用）。
-- ライブラリ: `library/tree/scc.cpp` を使用。library の変更なし。
+- ライブラリ: `library/graph/scc.cpp` を使用。library の変更なし。
 
 **問題の核**
 
@@ -100,4 +100,4 @@ C_1 C_2 … C_N
 ## 問題全体のメモ
 
 - 関連: [abc296_e](../abc296/abc296_e.md)（Functional Graph の閉路上の頂点を数える。topological_sort / scc の使い分けを記録）。
-- 使用ライブラリ: [scc.cpp](../../library/tree/scc.cpp)
+- 使用ライブラリ: [scc.cpp](../../library/graph/scc.cpp)

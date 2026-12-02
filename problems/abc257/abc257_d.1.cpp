@@ -1,5 +1,5 @@
 #include "template.hpp"  // 先頭に置くこと（プリコンパイル済みヘッダが効く条件）
-#include "library/Graph/bfs01.cpp"
+#include "library/graph/bfs01.cpp"
 
 ll manhat(pll a, pll b){
     return abs(a.fst-b.fst) + abs(a.snd-b.snd);

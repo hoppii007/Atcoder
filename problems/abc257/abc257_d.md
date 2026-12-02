@@ -119,6 +119,6 @@ confidence: 確定 # 確定 / 候補 / 未分類（tags の確信度。問題レ
 
 ## 問題全体のメモ
 
-- 別解: 必要 S を重みにした min-max ワーシャルフロイド（library/Graph/warshall_floyd.cpp の min/+ を min/max に替えた形）。
+- 別解: 必要 S を重みにした min-max ワーシャルフロイド（library/graph/warshall_floyd.cpp の min/+ を min/max に替えた形）。
 - library/binary_search.cpp の初期値 ok=inf のまま判定内で積を取ると、mid ≈ 6.5×10^17 でオーバーフローする。
   答え二分では上界を問題ごとに見積もって差し替える。

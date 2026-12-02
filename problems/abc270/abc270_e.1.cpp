@@ -1,5 +1,5 @@
 #include "template.hpp"  // 先頭に置くこと（プリコンパイル済みヘッダが効く条件）
-#include "library/Math/random.cpp"
+#include "library/math/random.cpp"
 #include <numeric>
 
 vll solve(ll n, ll k, vll a){

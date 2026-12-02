@@ -59,7 +59,7 @@ A_N B_N
 - 誤り①（05:35→05:47）: `vll points = {0}` で、存在しない「0 階」を圧縮に入れ `dfs(0)` していた。始点 1 階が頂点 0 にならない。初回実行から 5 秒で `{1}` に修正（02→03）。
 - 誤り②（05:51→09:01）: `cout << dfs(0)` が圧縮後の番号を出力していた。07:10 に dfs 内へ `cout << now` のデバッグ出力を入れて追跡（03→04）、09:01 にライブラリの返り値を `pair<map, vector>` に変え `zp[dfs(0)]` で元の値に戻す修正（04→05）。原因特定〜修正に約 3 分。
 - 09:10 デバッグ出力を削除（05→06）、09:14 最終実行、09:54 終了。
-- ライブラリの変更: 解いている間に `library/Math/coordinate_compression.cpp` の返り値を `map` → `pair<map<T,ll,Comp>, vector<T>>`（圧縮後→元の値の配列を追加）に変更（作業ツリー差分で確認）。
+- ライブラリの変更: 解いている間に `library/math/coordinate_compression.cpp` の返り値を `map` → `pair<map<T,ll,Comp>, vector<T>>`（圧縮後→元の値の配列を追加）に変更（作業ツリー差分で確認）。
 
 **問題の核**
 
@@ -88,4 +88,4 @@ A_N B_N
 
 ## 問題全体のメモ
 
-- 使用ライブラリ: `library/Math/coordinate_compression.cpp`（この回で逆引き配列を返すよう変更）。
+- 使用ライブラリ: `library/math/coordinate_compression.cpp`（この回で逆引き配列を返すよう変更）。

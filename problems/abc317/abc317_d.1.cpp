@@ -1,5 +1,5 @@
 #include "template.hpp"  // 先頭に置くこと（プリコンパイル済みヘッダが効く条件）
-#include "library/Math/ceil.cpp"
+#include "library/math/ceil.cpp"
 #include <numeric>
 
 //各商品の重さ配列w、価値配列vとした時、容量Hのナップサックに詰め込める価値の最大

@@ -1,5 +1,5 @@
 #pragma once
-#include "library/Graph/dijkstra.cpp"
+#include "library/graph/dijkstra.cpp"
 /**
  * @brief s から g への最短経路を 1 つ復元
  *
