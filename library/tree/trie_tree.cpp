@@ -7,12 +7,14 @@
  *   trie_tree tr(cs)              … 文字集合 cs の空の Trie
  *                                   例: trie_tree::upper_set / lower_set + upper_set / "01"
  *   tr.insert(w)                 … 単語 w を追加  O(|w|)
+ *   tr.erase(w)                  … 単語 w を 1 個削除（無ければ false）  O(|w|)
  *   tr.size()                    … 追加した単語の総数  O(1)
  *   tr.count_word(w)              … w と一致する単語の個数  O(|w|)
  *   tr.count_word_future(w)        … w を接頭辞にもつ単語の個数（w 自身を含む）  O(|w|)
  *   tr.count_word_future(w, false) … 同上（w 自身を除く）
  *   tr.count_prefix(w)            … w の接頭辞（w 自身を含む）になっている単語の個数  O(|w|)
  *   tr.count_prefix(w, false)     … 同上（同じ単語の重複は 1 個と数える）
+ *   tr.longest_common_prefix(w)   … Trie 内の単語と w の LCP の最大値（w と同じ単語も数える）  O(|w|)
  *
  * @note 文字は char_set（既定は英小文字）に含まれること（含まれない文字は assert で停止）
  * @note 各ノードが |char_set| 個の遷移を持つので、メモリは O(総文字数 × |char_set|)
@@ -23,6 +25,11 @@
  * tr.insert("atcoder");
  * ll a = tr.count_word_future("at");     // 2
  * ll b = tr.count_prefix("atcoder");    // 2
+ *
+ * // 各 s[i] について「自分以外」との最大 LCP（abc287_e）
+ * tr.erase(s[i]);
+ * ll lcp = tr.longest_common_prefix(s[i]);
+ * tr.insert(s[i]);
  *
  * trie_tree bits("01");
  * bits.insert("0110");
@@ -132,4 +139,38 @@ public:
         }
         return ret;
     }
+
+    /**
+     * @brief 単語 word を 1 個削除する  O(|word|)
+     * @return 削除できたら true（word が入っていなければ何もせず false）
+     * @note ノードは消さず個数だけ減らす（遅延削除）。個数 0 のノードは無いものとして扱われる
+     */
+    bool erase(const string &word){
+        if(count_word(word) == 0) return false;
+        ll index = 0;
+        nodes[index].word_count_future--;
+        rep(i,word.size()){
+            index = nodes[index].next_idx[char_id(word[i])];
+            nodes[index].word_count_future--;
+        }
+        nodes[index].word_count--;
+        return true;
+    }
+
+    /**
+     * @brief Trie 内の単語と word との LCP の最大値  O(|word|)
+     * @note word と同じ単語が入っていればそれも数える（答えは |word|）。
+     *       「自分以外」との最大 LCP が欲しいときは erase(word) → 呼ぶ → insert(word) とする
+     * @return Trie が空なら 0
+     */
+    ll longest_common_prefix(const string &word){
+        ll index = 0;
+        rep(i,word.size()){
+            ll nxt = nodes[index].next_idx[char_id(word[i])];
+            if(nxt == -1 || nodes[nxt].word_count_future == 0) return i;
+            index = nxt;
+        }
+        return word.size();
+    }
+
 };
