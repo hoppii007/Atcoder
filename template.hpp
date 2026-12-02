@@ -13,9 +13,17 @@
 #define cinvvll(a,n,m) vvll a(n,vll(m)); rep(i,n) rep(j,m) cin>>a[i][j];
 #define cinvs(a,n) vs a(n); rep(i,n) cin>>a[i];
 #define cinvpll(a,n) vpll a(n); rep(i,n) cin>>a[i].fst>>a[i].snd;
-// 1-indexed の辺 m 本 "u v" を読み、0-indexed の隣接リスト vvll g(n) を宣言して作る
-#define cin_directed_graph(g,n,m) vvll g(n); rep(i,m){ ll u_, v_; cin>>u_>>v_; u_--; v_--; g[u_].pb(v_); }
-#define cin_undirected_graph(g,n,m) vvll g(n); rep(i,m){ ll u_, v_; cin>>u_>>v_; u_--; v_--; g[u_].pb(v_); g[v_].pb(u_); }
+// グラフの入力。1-indexed の辺 m 本を読み、次の 3 つを宣言して作る（すべて 0-indexed）
+//   cing_ud_uw … 無向・重みなし（各行 "u v"）    cing_d_uw … 有向・重みなし
+//   cing_ud_w  … 無向・重みあり（各行 "u v c"）  cing_d_w  … 有向・重みあり
+//   g     … 隣接リスト。重みなし: vvll（g[u] = {v, …}）／重みあり: vvpll（g[u] = {{c, v}, …}。dijkstra などと同じ形）
+//   edges … 入力 i 行目の辺。重みなし: vpll（edges[i] = {u, v}）／重みあり: vector<tuple<ll,ll,ll>>（edges[i] = {u, v, c}）
+//   eidx  … map<pll,ll>。eidx[{u, v}] = 辺番号 i（入力順、0 始まり）。無向は {v, u} でも引ける
+// @note 多重辺があると eidx は後の辺で上書きされる（edges には全部残る）
+#define cing_ud_uw(g,edges,eidx,n,m) vvll g(n); vpll edges(m); map<pll,ll> eidx; rep(i,m){ ll u_, v_; cin>>u_>>v_; u_--; v_--; g[u_].pb(v_); g[v_].pb(u_); edges[i] = {u_, v_}; eidx[{u_, v_}] = i; eidx[{v_, u_}] = i; }
+#define cing_d_uw(g,edges,eidx,n,m) vvll g(n); vpll edges(m); map<pll,ll> eidx; rep(i,m){ ll u_, v_; cin>>u_>>v_; u_--; v_--; g[u_].pb(v_); edges[i] = {u_, v_}; eidx[{u_, v_}] = i; }
+#define cing_ud_w(g,edges,eidx,n,m) vvpll g(n); vector<tuple<ll,ll,ll>> edges(m); map<pll,ll> eidx; rep(i,m){ ll u_, v_, c_; cin>>u_>>v_>>c_; u_--; v_--; g[u_].pb({c_, v_}); g[v_].pb({c_, u_}); edges[i] = {u_, v_, c_}; eidx[{u_, v_}] = i; eidx[{v_, u_}] = i; }
+#define cing_d_w(g,edges,eidx,n,m) vvpll g(n); vector<tuple<ll,ll,ll>> edges(m); map<pll,ll> eidx; rep(i,m){ ll u_, v_, c_; cin>>u_>>v_>>c_; u_--; v_--; g[u_].pb({c_, v_}); edges[i] = {u_, v_, c_}; eidx[{u_, v_}] = i; }
 //繰り返し系
 #define rep1(n) for(ll i=0;i<n;i++)
 #define rep2(i,n) for(ll i=0;i<n;i++)
