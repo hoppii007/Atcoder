@@ -6,9 +6,10 @@
  *   is.insert(l, r)               … [l, r) を追加し、新たに覆われた長さを返す  ならし O(log N)
  *   is.erase(l, r)                … [l, r) を削除し、削除された長さを返す      ならし O(log N)
  *   is.include(x)                 … x がどれかの区間に含まれるか  O(log N)
+ *   is.find(x)                    … x を含む区間のイテレータ（含まれなければ sets.end()）  O(log N)
  *   is.have_intersection({l, r})  … [l, r) と重なる区間があるか   O(log N)
  *   is.intersection(l, r)         … [l, r) と重なる部分を [l, r) で切り取って列挙
- *   is.lb(x)                      … x を含む区間、無ければ x より右の最初の区間のイテレータ
+ *   is.lower_bound(x)             … x を含む区間、無ければ x より右の最初の区間のイテレータ  O(log N)
  *   is.sets                       … 区間 {l, r} の set
  *
  * @code
@@ -17,13 +18,21 @@
  * is.insert(3, 8);            // 3   （[1, 8) に統合）
  * is.erase(2, 4);             // 2   （[1, 2), [4, 8)）
  * bool b = is.include(3);     // false
+ * auto it = is.find(5);       // [4, 8) を指す
+ * if(it != is.sets.end()){ auto [l, r] = *it; }  // l = 4, r = 8
+ * bool c = is.find(3) == is.sets.end();          // true（3 はどの区間にも含まれない）
  * vpll v = is.intersection(0, 5);  // {{1, 2}, {4, 5}}
  * @endcode
  */
 struct interval_set{
     set<pll> sets = {};
 
-    set<pll>::iterator lb(ll x){
+    /**
+     * @brief 右端が x より大きい最初の区間（= [x, ∞) と重なる最初の区間）のイテレータ
+     * @note x を含む区間があればそれ、無ければ x より右の最初の区間、それも無ければ sets.end()。
+     *       insert / erase などが「ここから右へ走査すれば漏れがない」出発点として使う
+     */
+    set<pll>::iterator lower_bound(ll x){
         if(sets.size() == 0) return sets.end();
 
         auto ret = sets.lower_bound({x, x});
@@ -41,13 +50,17 @@ struct interval_set{
 
     ll insert(ll l, ll r){
         // 影響の可能性がある最初の区間
-        auto itl = lb(l);
-        auto itr = lb(r);
+        auto itl = lower_bound(l);
+        auto itr = lower_bound(r);
 
         // もしlが入っている以降の最初の区間がないなら、[l,r)をそのまま追加
+        // ただし最後の区間の右端がちょうど l に接しているときは、それと結合する
         if(itl == sets.end()){
-            sets.insert({l, r});
-            return r-l;
+            if(sets.empty() || (*prev(sets.end())).snd < l){
+                sets.insert({l, r});
+                return r-l;
+            }
+            itl = prev(sets.end());
         }
         
         // l,rが微妙かぶりしてる場合、変更しても影響ない範囲でl,rを広げておく
@@ -79,7 +92,7 @@ struct interval_set{
     }
 
     ll erase(ll l, ll r){
-        auto itl = lb(l);
+        auto itl = lower_bound(l);
         
         // 削除区間が、全ての区間より右にあるならやることはない
         if(itl == sets.end()) return 0;
@@ -112,7 +125,7 @@ struct interval_set{
     }
 
     bool have_intersection(pll p){
-        auto it = lb(p.fst);
+        auto it = lower_bound(p.fst);
         if(it == sets.end()) return false;
         if((*it).fst <= p.fst) return true;
         if((*it).fst < p.snd) return true;
@@ -123,8 +136,17 @@ struct interval_set{
         return have_intersection({x, x+1});
     }
 
+    /**
+     * @brief x を含む区間 [l, r) のイテレータを返す。x がどの区間にも含まれなければ sets.end()
+     */
+    set<pll>::iterator find(ll x){
+        auto it = lower_bound(x);
+        if(it != sets.end() && (*it).fst <= x) return it;
+        return sets.end();
+    }
+
     vpll intersection(ll l, ll r){
-        auto itl = lb(l);
+        auto itl = lower_bound(l);
         
         // 削除区間が、全ての区間より右にあるならやることはない
         if(itl == sets.end()) return {};
