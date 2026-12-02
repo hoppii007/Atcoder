@@ -89,4 +89,17 @@ function parse_problem(text) {
   return null;
 }
 
-module.exports = { find_root, candidates, remaining_by_level, pick_random, parse_problem, note_path };
+/**
+ * @brief URL やコンテスト ID の文字列からコンテスト ID を作る
+ * @note 受け付ける形: コンテスト URL（https://atcoder.jp/contests/abc432 以下なら何でも）/ "abc432" / "ABC432" / "abc_432"
+ * @return 解釈できなければ null
+ */
+function parse_contest(text) {
+  const s = String(text || "").trim();
+  const url = s.match(/contests\/([A-Za-z0-9_-]+)/);
+  if (url) return url[1].toLowerCase();
+  const id = s.match(/^([A-Za-z]+)[\s_-]*(\d+)$/);
+  return id ? `${id[1].toLowerCase()}${id[2]}` : null;
+}
+
+module.exports = { find_root, candidates, remaining_by_level, pick_random, parse_problem, parse_contest, make_problem, note_path };

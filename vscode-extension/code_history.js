@@ -2,16 +2,18 @@
 //
 // 保存先: honban/.history/<task_id>/NNN.cpp（内容が直前と同じなら新しいファイルは作らず、直前のファイルを指す）
 // 一覧:   進行中の問題 cur.code_timeline = [{ms, event, file, exit?}]
-//         記録時に .session.json の code_timeline（elapsed は "mm:ss"）として書き出す。
+//         記録時に honban/.sessions/<task_id>.json の code_timeline（elapsed は "mm:ss"）として書き出す。
 //
 // event:
 //   start  … 解き始めた時点（テンプレートの状態。以降の差分の基準）
 //   save   … main.cpp を保存した
 //   log    … 思考ログを1件書いた（そのときエディタに見えているコード）
 //   build / input / run / expand / submit … 同名のタスクが終わった（exit は終了コード。build=1 ならコンパイルエラー）
+//   suspend … 「保留して別の問題へ」で離れた（タイマーも止まる）
+//   resume  … 保留していた問題に戻った（main.cpp と honban/in が離れたときの内容に戻る）
 //   finish … 「解き終わり」を押した
 //
-// スナップショットは honban-review skill がレビュー後に .session.json と一緒に消す。
+// スナップショットは honban-review skill がレビュー後に honban/.sessions/<task_id>.json と一緒に消す。
 const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
@@ -21,6 +23,11 @@ const TRACKED_TASKS = new Set(["build", "input", "run", "expand", "submit"]);
 
 function main_path(root) {
   return path.join(root, "honban", "main.cpp");
+}
+
+/** 手元実行の入力（tasks.json の input が読む）。保留・再開で main.cpp と一緒に入れ替える。 */
+function input_path(root) {
+  return path.join(root, "honban", "in");
 }
 
 function history_dir(root, task_id) {
@@ -112,6 +119,7 @@ function to_session(cur, fmt_elapsed) {
 module.exports = {
   TRACKED_TASKS,
   main_path,
+  input_path,
   history_dir,
   rel_history_dir,
   same_path,

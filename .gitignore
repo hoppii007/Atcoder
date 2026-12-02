@@ -15,6 +15,7 @@ __pycache__/
 
 # タイマーのセッション記録（拡張が出力する一時ファイル）
 honban/.session.json
+honban/.sessions/
 # コードの推移のスナップショット（拡張が出力。レビュー後に消える）
 honban/.history/
 

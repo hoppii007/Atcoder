@@ -112,6 +112,14 @@ async function reset_and_start() {
   notify();
 }
 
+/** 経過 acc_ms から計測を再開する（保留していた問題に戻ったとき用）。 */
+async function resume_from(acc_ms) {
+  await ctx.workspaceState.update(KEY_ACCUMULATED, acc_ms);
+  await ctx.workspaceState.update(KEY_STARTED_AT, Date.now());
+  start_ticking();
+  notify();
+}
+
 function activate(context) {
   ctx = context;
 
@@ -142,6 +150,7 @@ module.exports = {
   toggle,
   reset,
   reset_and_start,
+  resume_from,
   elapsed_ms,
   snapshot,
   on_change,
