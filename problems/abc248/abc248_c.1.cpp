@@ -1,5 +1,5 @@
 #include "template.hpp"  // 先頭に置くこと（プリコンパイル済みヘッダが効く条件）
-#include "library/math/mod_ll.cpp"
+#include "library/math/modll.cpp"
 
 int main(){
     cinll(n, m, k);

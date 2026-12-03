@@ -110,7 +110,7 @@ S の長さが 1 になるまで S を f(S) で置き換える操作を繰り返
 - mod 付きの答えは「まず ll で組んで値を目で追い、サンプルが合ったら modll に置き換える」段取りで作った（本人の申告）。
   デバッグ出力が素の整数で読める利点がある。ただしサンプルが小さいと ll のままでも合うので、置き換えを忘れても気づけない。
   意図をログに1行（「ll で確認後 modll にする」）残しておくと、置き換え漏れの確認にも、後で読み返したときの説明にもなる。
-- library/math/mod_ll.cpp の modll と library/run_length_encoding.cpp を使用。
+- library/math/modll.cpp の modll と library/run_length_encoding.cpp を使用。
 
 **難所**
 
@@ -143,4 +143,4 @@ S[i] が B なら「B を消す1回＋直前の 1 が (B−1)(ans+1) 個増え�
 ## 問題全体のメモ
 
 - 解法: 1 以外の数字の隣接があれば -1。なければ末尾から `ans = (ans+1)*S[i]`（i = N−1…1、mod 998244353）。
-- 使用ライブラリ: library/run_length_encoding.cpp, library/math/mod_ll.cpp
+- 使用ライブラリ: library/run_length_encoding.cpp, library/math/modll.cpp

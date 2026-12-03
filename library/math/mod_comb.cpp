@@ -1,5 +1,5 @@
 #pragma once
-#include "library/math/mod_ll.cpp"
+#include "library/math/modll.cpp"
 /**
  * @brief 二項係数 nCk（mod、階乗の前計算）
  *
