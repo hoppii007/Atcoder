@@ -31,3 +31,6 @@ template.hpp.gch.cxx
 
 # estimate_rating.py が拡張のキャッシュを見つけられなかったときに取得する difficulty モデル
 scripts/.cache/
+
+# ABC の問題データベース（ローカル専用）
+abc_db/
