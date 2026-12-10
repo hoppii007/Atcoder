@@ -39,6 +39,10 @@
         "title": "AtCoder: 精進パネルを開く"
       },
       {
+        "command": "atcoderShojin.progress",
+        "title": "AtCoder: 精進表を開く（解いた問題の一覧）"
+      },
+      {
         "command": "atcoderPicker.pick",
         "title": "AtCoder: 未挑戦の問題をランダムに選んで開始"
       },

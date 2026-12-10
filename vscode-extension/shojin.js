@@ -562,6 +562,9 @@ async function on_message(msg) {
     case "review":
       await open_claude_for_review();
       break;
+    case "progress":
+      vscode.commands.executeCommand("atcoderShojin.progress");
+      break;
     case "rating_refresh":
       refresh_rating();
       break;
@@ -680,6 +683,7 @@ function render_html(webview) {
 </section>
 
 <section id="idle" class="hidden">
+  <button class="wide secondary" id="btn-progress">精進表を開く（解いた問題の一覧）</button>
   <h2>推定レート</h2>
   <div class="rating" id="rating">
     <div class="head">
@@ -1145,6 +1149,7 @@ function render_html(webview) {
   }
 
   $("btn-review").onclick = () => vscode.postMessage({ type: "review" });
+  $("btn-progress").onclick = () => vscode.postMessage({ type: "progress" });
   $("btn-rating").onclick = () => vscode.postMessage({ type: "rating_refresh" });
   $("random-levels").onclick = (e) => {
     const b = e.target.closest("button[data-level]");
@@ -1246,4 +1251,4 @@ function activate(context) {
   refresh_rating();
 }
 
-module.exports = { activate };
+module.exports = { activate, begin };
