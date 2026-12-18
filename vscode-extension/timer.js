@@ -152,6 +152,7 @@ module.exports = {
   reset_and_start,
   resume_from,
   elapsed_ms,
+  is_running,
   snapshot,
   on_change,
 };

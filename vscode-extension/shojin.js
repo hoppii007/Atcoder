@@ -1240,6 +1240,16 @@ function activate(context) {
       const name = e.execution.task.name;
       if (code_history.TRACKED_TASKS.has(name)) record_code(name, undefined, e.exitCode);
     }),
+    // コードの推移: タイマーが動いている間は1分ごとにエディタの内容（未保存の編集を含む）も記録する
+    (() => {
+      const id = setInterval(() => {
+        const cur = get_current();
+        const root = picker.find_root();
+        if (!cur || cur.phase !== "solving" || !root || !timer.is_running()) return;
+        record_code("tick", editor_main_text(root));
+      }, code_history.TICK_MS);
+      return { dispose: () => clearInterval(id) };
+    })(),
     vscode.commands.registerCommand("atcoderShojin.open", () =>
       vscode.commands.executeCommand(`${VIEW_ID}.focus`)
     ),

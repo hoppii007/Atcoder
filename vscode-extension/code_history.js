@@ -8,6 +8,7 @@
 //   start  … 解き始めた時点（テンプレートの状態。以降の差分の基準）
 //   save   … main.cpp を保存した
 //   log    … 思考ログを1件書いた（そのときエディタに見えているコード）
+//   tick   … タイマーが動いている間の1分ごとの定期記録（未保存の編集を含むエディタの内容。直前と同じ内容なら記録しない）
 //   build / input / run / expand / submit … 同名のタスクが終わった（exit は終了コード。build=1 ならコンパイルエラー）
 //   suspend … 「保留して別の問題へ」で離れた（タイマーも止まる）
 //   resume  … 保留していた問題に戻った（main.cpp と honban/in が離れたときの内容に戻る）
@@ -20,6 +21,9 @@ const crypto = require("crypto");
 
 /** 終了を記録するタスク（.vscode/tasks.json の label）。合成タスク build_input などはプロセスを持たないので来ない。 */
 const TRACKED_TASKS = new Set(["build", "input", "run", "expand", "submit"]);
+
+/** 定期記録（event "tick"）の間隔。タイマーが動いている間だけ取る。 */
+const TICK_MS = 60 * 1000;
 
 function main_path(root) {
   return path.join(root, "honban", "main.cpp");
@@ -99,6 +103,8 @@ function snapshot(root, cur, ms, event, text, exit) {
     fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(path.join(dir, file), text, "utf8");
   }
+  // 定期記録は内容が変わっていなければ何も残さない（放置中にファイルも timeline も増やさない）
+  if (event === "tick" && last && last.hash === h) return false;
   // 内容が同じ save が続くだけなら記録しない（保存キーの連打）
   if (event === "save" && last && last.hash === h && tl[tl.length - 1].event === "save") return false;
   const entry = { ms, event, file, hash: h };
@@ -118,6 +124,7 @@ function to_session(cur, fmt_elapsed) {
 
 module.exports = {
   TRACKED_TASKS,
+  TICK_MS,
   main_path,
   input_path,
   history_dir,
